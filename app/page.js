@@ -19,10 +19,10 @@ const IMAGES = [
 function Frame({ position, rotation, texture }) {
   return (
     <group position={position} rotation={rotation}>
-      {/* Frame border - Warm dark tone */}
+      {/* Frame border - Deep warm espresso brown for crisp contrast against light yellow walls */}
       <mesh>
         <boxGeometry args={[1.6, 2.3, 0.1]} />
-        <meshStandardMaterial color="#29241f" roughness={0.8} />
+        <meshStandardMaterial color="#4a3219" roughness={0.7} />
       </mesh>
 
       {/* Image canvas */}
@@ -48,50 +48,60 @@ function Segment({ index, leftTex, rightTex }) {
 
   return (
     <group ref={ref}>
-      {/* Left Wall */}
+      {/* Left Wall - Soft sunlit yellow */}
       <mesh position={[-2, 0, 0]} rotation={[0, Math.PI / 2, 0]}>
         <planeGeometry args={[SEG, 4]} />
-        <meshStandardMaterial color="#fdfbf7" roughness={0.9} />
+        <meshStandardMaterial color="#ffe57f" roughness={0.7} />
       </mesh>
 
-      {/* Right Wall */}
+      {/* Right Wall - Soft sunlit yellow */}
       <mesh position={[2, 0, 0]} rotation={[0, -Math.PI / 2, 0]}>
         <planeGeometry args={[SEG, 4]} />
-        <meshStandardMaterial color="#fdfbf7" roughness={0.9} />
+        <meshStandardMaterial color="#ffe57f" roughness={0.7} />
       </mesh>
 
-      {/* Floor - slightly grounded warm cream */}
+      {/* Floor - Slightly warmer/grounded golden cream */}
       <mesh position={[0, -2, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[4, SEG]} />
-        <meshStandardMaterial color="#f4efe6" roughness={0.2} />
+        <meshStandardMaterial color="#ffd54f" roughness={0.2} />
       </mesh>
 
-      {/* Ceiling */}
+      {/* Ceiling - Soft sunlit yellow */}
       <mesh position={[0, 2, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <planeGeometry args={[4, SEG]} />
-        <meshStandardMaterial color="#fdfbf7" roughness={1} />
+        <meshStandardMaterial color="#ffe57f" roughness={0.9} />
       </mesh>
 
-      {/* Center Pathway (Soft warm beige) */}
+      {/* Center Pathway (Very bright pale lemon glow) */}
       <mesh position={[0, -1.99, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[1.2, SEG]} />
         <meshStandardMaterial 
-          color="#eadecc" 
+          color="#fffbc8" 
+          emissive="#fffbc8"
+          emissiveIntensity={0.5}
           transparent 
-          opacity={0.6} 
+          opacity={0.5} 
           roughness={0.2} 
         />
       </mesh>
 
-      {/* Pathway Side Details */}
+      {/* Pathway Side Details (Vibrant sunny yellow) */}
       <mesh position={[-0.65, -1.98, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[0.04, SEG]} />
-        <meshStandardMaterial color="#d4c5b0" />
+        <meshStandardMaterial 
+          color="#ffeb3b" 
+          emissive="#ffea00"
+          emissiveIntensity={0.8}
+        />
       </mesh>
 
       <mesh position={[0.65, -1.98, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[0.04, SEG]} />
-        <meshStandardMaterial color="#d4c5b0" />
+        <meshStandardMaterial 
+          color="#ffeb3b" 
+          emissive="#ffea00"
+          emissiveIntensity={0.8}
+        />
       </mesh>
 
       {/* Frames */}
@@ -157,12 +167,12 @@ function Scene() {
 
   return (
     <>
-      {/* Warm creamy fog */}
-      <fog attach="fog" args={["#fdfbf7", 25, 60]} />
+      {/* Light creamy golden fog */}
+      <fog attach="fog" args={["#ffebb8", 25, 60]} />
       
-      {/* Warm gallery lighting */}
-      <ambientLight intensity={1.4} color="#fffcf5" />
-      <directionalLight position={[0, 5, 5]} intensity={1.1} color="#ffffff" />
+      {/* Brightened ambient lighting so the light walls pop properly */}
+      <ambientLight intensity={1.1} color="#ffffff" />
+      <directionalLight position={[0, 5, 5]} intensity={0.8} color="#fffcf2" />
 
       {Array.from({ length: COUNT }).map((_, i) => (
         <Segment
@@ -186,7 +196,7 @@ export default function Page() {
       style={{
         width: "100vw",
         height: "100vh",
-        background: "#fdfbf7", // Warm cream background matching the fog
+        background: "#ffebb8", // Soft light-golden background matching the fog
         overflow: "hidden",
         position: "relative",
         fontFamily: "'Inter', sans-serif"
@@ -204,7 +214,7 @@ export default function Page() {
           left: 0,
           width: "100%",
           padding: "30px 0",
-          background: "linear-gradient(to bottom, rgba(253, 251, 247, 0.95), transparent)",
+          background: "linear-gradient(to bottom, rgba(255, 235, 184, 0.95), transparent)",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
@@ -214,7 +224,7 @@ export default function Page() {
         <h1
           style={{
             margin: 0,
-            color: "#29241f", // Warm dark charcoal/brown text for high contrast
+            color: "#8c6200", // Dark amber text for better readability on light background
             fontWeight: "700",
             letterSpacing: "0.4em",
             fontSize: "1rem",
